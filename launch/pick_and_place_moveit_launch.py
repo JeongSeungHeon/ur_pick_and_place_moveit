@@ -8,16 +8,16 @@ from launch_ros.substitutions import FindPackageShare
 
 def get_robot_description():
     joint_limit_params = PathJoinSubstitution(
-        [FindPackageShare("ur_description"), "config", "ur3e", "joint_limits.yaml"]
+        [FindPackageShare("ur_description"), "config", "ur5", "joint_limits.yaml"]
     )
     kinematics_params = PathJoinSubstitution(
-        [FindPackageShare("ur_description"), "config", "ur3e", "default_kinematics.yaml"]
+        [FindPackageShare("ur_description"), "config", "ur5", "default_kinematics.yaml"]
     )
     physical_params = PathJoinSubstitution(
-        [FindPackageShare("ur_description"), "config", "ur3e", "physical_parameters.yaml"]
+        [FindPackageShare("ur_description"), "config", "ur5", "physical_parameters.yaml"]
     )
     visual_params = PathJoinSubstitution(
-        [FindPackageShare("ur_description"), "config", "ur3e", "visual_parameters.yaml"]
+        [FindPackageShare("ur_description"), "config", "ur5", "visual_parameters.yaml"]
     )
     robot_description_content = Command(
         [
@@ -25,7 +25,7 @@ def get_robot_description():
             " ",
             PathJoinSubstitution([FindPackageShare("ur_description"), "urdf", "ur.urdf.xacro"]),
             " ",
-            "robot_ip:=192.168.1.101",
+            "robot_ip:=192.168.56.101",
             " ",
             "joint_limit_params:=",
             joint_limit_params,
@@ -52,7 +52,7 @@ def get_robot_description():
             "ur",
             " ",
             "ur_type:=",
-            "ur3e",
+            "ur5",
             " ",
             "prefix:=",
             '""',
